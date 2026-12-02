@@ -1,0 +1,12 @@
+name = "mis433-steam-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Sites allowed to call this API. Localhost is always allowed for testing.
+ALLOWED_ORIGINS = "https://jaytea704.github.io"
+OPENAI_MODEL = "gpt-6-luna"
+
+# Secrets (set with `npx wrangler secret put NAME` or in the Cloudflare dashboard):
+#   OPENAI_API_KEY  required for the AI panels
+#   RAWG_API_KEY    optional, adds RAWG playtime to the recommender

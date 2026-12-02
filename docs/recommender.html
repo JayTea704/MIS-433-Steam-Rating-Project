@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Recommender · Steam Game Insights</title>
+<meta name="description" content="MIS 433 final project: Describe what you want to play. Set any filters you care about and leave the rest as Any.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='20' y='3' width='5' height='22' rx='1' fill='%235aa9e6'/%3E%3Crect x='11.5' y='9' width='5' height='16' rx='1' fill='%236b7f90'/%3E%3Crect x='3' y='15' width='5' height='10' rx='1' fill='%236b7f90'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="15" width="5" height="10" rx="1" fill="#6b7f90"/><rect x="11.5" y="9" width="5" height="16" rx="1" fill="#6b7f90"/><rect x="20" y="3" width="5" height="22" rx="1" fill="#5aa9e6"/></svg>Steam Game Insights</a>
+<nav class="tabs" aria-label="Features"><a href="index.html">Rating Estimator</a><a href="advisor.html">Review Advisor</a><a href="recommender.html" aria-current=page>Game Recommender</a><a href="tracker.html">Popularity Tracker</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Game Recommender</h1><p class="muted">Describe what you want to play. Set any filters you care about and leave the rest as Any.</p></div>
+<div class="layout">
+<aside class="form" aria-label="Your preferences"><span class="kicker">Your preferences</span>
+<form id="rec-form" class="stack">
+<div class="field"><label for="r-desc">Describe what you want</label><textarea id="r-desc" rows="4" placeholder="I want an immersive RPG with challenging combat, exploration, and a good story."></textarea></div>
+<fieldset class="field" style="border:0;padding:0;margin:0"><legend class="label" style="padding:0;margin-bottom:6px">Genres <span class="small">(none checked = Any)</span></legend><div id="r-genres" class="checks"></div></fieldset>
+<div class="field"><label for="r-price">Maximum price</label><div class="range"><input id="r-price" type="range" min="0" max="70" step="5" value="0"><output id="r-price-out" for="r-price"></output></div><span class="small">Set to 0 for no limit.</span></div>
+<div class="field"><label for="r-play">Playtime</label><select id="r-play"><option>Any</option><option>Short (under 10 hours)</option><option>Medium (10 to 40 hours)</option><option>Long (40+ hours)</option></select></div>
+<div class="field"><label for="r-mode">Game mode</label><select id="r-mode"><option>Any</option><option>Single-player</option><option>Multiplayer</option><option>Co-op</option></select></div>
+<div class="field"><label for="r-diff">Difficulty</label><select id="r-diff"><option>Any</option><option>Relaxed</option><option>Moderate</option><option>Challenging</option></select></div>
+<div class="field"><label for="r-rating">Minimum Steam rating</label><div class="range"><input id="r-rating" type="range" min="0" max="95" step="5" value="0"><output id="r-rating-out" for="r-rating"></output></div></div>
+<div class="field"><label for="r-n">Number of results</label><div class="range"><input id="r-n" type="range" min="3" max="10" step="1" value="6"><output id="r-n-out" for="r-n"></output></div></div>
+<div><button class="btn" type="submit">Find games</button></div>
+</form>
+</aside>
+<section id="results" aria-live="polite"><div class="empty">Results will appear here.</div></section>
+</div>
+<footer class="site"><p class="small">MIS 433 Final Project · John Bedlington and Jackson · Data: Kaggle Steam Games Dataset 2025 (89,618 games, March 2025), Steam Store and review APIs, SteamSpy, RAWG. AI text: OpenAI. Estimates are statistical and should be read as ranges. <a href="https://github.com/JayTea704/MIS-433-Steam-Rating-Project">Source and notebook</a></p></footer>
+</main>
+<script type="module" src="js/pages/recommender.js"></script>
+</body>
+</html>

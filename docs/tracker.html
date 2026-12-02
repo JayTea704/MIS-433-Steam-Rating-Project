@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Popularity Tracker · Steam Game Insights</title>
+<meta name="description" content="MIS 433 final project: See what people are playing on Steam right now, and how today compares with the March 2025 snapshot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='20' y='3' width='5' height='22' rx='1' fill='%235aa9e6'/%3E%3Crect x='11.5' y='9' width='5' height='16' rx='1' fill='%236b7f90'/%3E%3Crect x='3' y='15' width='5' height='10' rx='1' fill='%236b7f90'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="15" width="5" height="10" rx="1" fill="#6b7f90"/><rect x="11.5" y="9" width="5" height="16" rx="1" fill="#6b7f90"/><rect x="20" y="3" width="5" height="22" rx="1" fill="#5aa9e6"/></svg>Steam Game Insights</a>
+<nav class="tabs" aria-label="Features"><a href="index.html">Rating Estimator</a><a href="advisor.html">Review Advisor</a><a href="recommender.html">Game Recommender</a><a href="tracker.html" aria-current=page>Popularity Tracker</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Live Popularity Tracker</h1><p class="muted">See what people are playing on Steam right now, and how today compares with the March 2025 snapshot.</p></div>
+<div class="layout">
+<aside class="form" aria-label="Inputs"><span class="kicker">Inputs</span>
+<form id="trk-form" class="stack">
+<div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="top" aria-pressed="true">Hottest games</button><button type="button" data-mode="specific" aria-pressed="false">Specific games</button></div>
+<div id="top-fields" class="stack"><div class="field"><label for="p-top">Number of games</label><div class="range"><input id="p-top" type="range" min="5" max="50" step="5" value="15"><output id="p-top-out" for="p-top"></output></div></div></div>
+<div id="specific-fields" class="stack" hidden>
+<div class="field"><label for="p-games">Games to look up</label><textarea id="p-games" rows="3" placeholder="Hades II, Rust, Terraria"></textarea><span class="small">Separate names with commas.</span></div>
+<label class="check"><input id="p-live" type="checkbox">Watch player counts live (every 30 seconds)</label>
+<div class="field"><label for="p-minutes">Minutes to watch</label><div class="range"><input id="p-minutes" type="range" min="1" max="15" step="1" value="3"><output id="p-minutes-out" for="p-minutes"></output></div></div>
+</div>
+<div class="row"><button class="btn" type="submit">Load chart</button><button id="p-stop" class="btn secondary" type="button" hidden>Stop watching</button></div>
+<div class="row"><span class="live-dot" aria-hidden="true"></span><span id="p-stamp" class="small">Not loaded yet</span></div>
+</form>
+</aside>
+<section id="results" aria-live="polite"><div class="empty">Results will appear here.</div></section>
+</div>
+<footer class="site"><p class="small">MIS 433 Final Project · John Bedlington and Jackson · Data: Kaggle Steam Games Dataset 2025 (89,618 games, March 2025), Steam Store and review APIs, SteamSpy, RAWG. AI text: OpenAI. Estimates are statistical and should be read as ranges. <a href="https://github.com/JayTea704/MIS-433-Steam-Rating-Project">Source and notebook</a></p></footer>
+</main>
+<script type="module" src="js/pages/tracker.js"></script>
+</body>
+</html>

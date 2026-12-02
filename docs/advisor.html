@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Improvement Advisor · Steam Game Insights</title>
+<meta name="description" content="MIS 433 final project: Turn thousands of Steam reviews into a short, prioritized list of what to fix and what to protect.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='20' y='3' width='5' height='22' rx='1' fill='%235aa9e6'/%3E%3Crect x='11.5' y='9' width='5' height='16' rx='1' fill='%236b7f90'/%3E%3Crect x='3' y='15' width='5' height='10' rx='1' fill='%236b7f90'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="15" width="5" height="10" rx="1" fill="#6b7f90"/><rect x="11.5" y="9" width="5" height="16" rx="1" fill="#6b7f90"/><rect x="20" y="3" width="5" height="22" rx="1" fill="#5aa9e6"/></svg>Steam Game Insights</a>
+<nav class="tabs" aria-label="Features"><a href="index.html">Rating Estimator</a><a href="advisor.html" aria-current=page>Review Advisor</a><a href="recommender.html">Game Recommender</a><a href="tracker.html">Popularity Tracker</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Review Improvement Advisor</h1><p class="muted">Turn thousands of Steam reviews into a short, prioritized list of what to fix and what to protect.</p></div>
+<div class="layout">
+<aside class="form" aria-label="Inputs"><span class="kicker">Inputs</span>
+<form id="adv-form" class="stack">
+<div class="field"><label for="adv-game">Steam game name or App ID</label><input id="adv-game" type="text" placeholder="e.g. Cities: Skylines II" autocomplete="off"></div>
+<div class="field"><label for="adv-n">Reviews to analyze</label><div class="range"><input id="adv-n" type="range" min="50" max="500" step="50" value="250"><output id="adv-n-out" for="adv-n"></output></div><span class="small">A larger sample gives a fuller picture but takes longer.</span></div>
+<div class="field"><label for="adv-window">Time window</label><select id="adv-window"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365" selected>Last year</option><option value="0">All time</option></select><span class="small">Use a short window to focus on the game after a big update.</span></div>
+<div><button class="btn" type="submit">Analyze reviews</button></div>
+</form>
+</aside>
+<section id="results" aria-live="polite"><div class="empty">Results will appear here.</div></section>
+</div>
+<footer class="site"><p class="small">MIS 433 Final Project · John Bedlington and Jackson · Data: Kaggle Steam Games Dataset 2025 (89,618 games, March 2025), Steam Store and review APIs, SteamSpy, RAWG. AI text: OpenAI. Estimates are statistical and should be read as ranges. <a href="https://github.com/JayTea704/MIS-433-Steam-Rating-Project">Source and notebook</a></p></footer>
+</main>
+<script type="module" src="js/pages/advisor.js"></script>
+</body>
+</html>
